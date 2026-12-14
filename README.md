@@ -1,10 +1,33 @@
 # PTCSC.WindchillBlock
-This standard building block is an example of how to use the Thingworx ODATA Connector to retrieve and display data from Windchill. It includes services to query Windchill data based on Part ID and a demo mashup to showcase some of the available Windchill API.
+
+This ThingWorx building block retrieves Windchill part and manufacturing data through the OData Connector. The demo mashup shows how to navigate bills of materials, inspect part attributes and documents, and view process plans.
+
+[Release v1.0.0](https://github.com/Velotic-Field/PTCSC.WindchillBlock/releases/tag/v1.0.0) ? [User manual](https://github.com/Velotic-Field/PTCSC.WindchillBlock/releases/download/v1.0.0/PTCSC.WindchillBlock_V1.0.0_UserManual.docx) ? [Demo video](https://github.com/Velotic-Field/PTCSC.WindchillBlock/releases/download/v1.0.0/WindchillBlock.UI.DEMO.Short.mp4)
+
+## Requirements
+
+The manual documents ThingWorx 9.5.0, PTC Common Building Blocks and Solution Framework 9.5.0 b04, and Integration Runtime 8.0.15-b2200. You also need a reachable Windchill instance and credentials authorized for the data you want to retrieve.
+
+## Install and try the demo
+
+1. Install the PTC base common building blocks and start Integration Runtime.
+2. Import `PTCSC.WindchillBlock_V1.0.0_Entities.xml` from the release using ThingWorx Composer.
+3. In Composer, open `PTCSC.WindchillBlock.MPMLink_ODataConnector` and configure the Windchill URL and credentials.
+4. Open `PTCSC.WindchillBlock.Demo_MU` and enter a part or process-plan ID from your Windchill instance. For a first check, run **GetPartAttributes** using a known part ID.
+
+| Task | Services |
+| --- | --- |
+| Explore bills of materials | `GetEBOM` and `GetMBOM` accept a part ID and a depth of at least 1. |
+| Inspect a part | `GetPartAttributes`, `GetPartDocuments`, `GetPartWhereUsed`, and `GetPartHistory`. For documents, select `DescribedBy` or `References`. |
+| Inspect manufacturing plans | `GetPartProcessPlans`, `GetProcessPlanSteps`, and `GetProcessPlanStepDetails`. |
+| Find a visualization | `GetVisualization` returns the default representation?s PVZ download URL when available. |
+
+If the tree looks incorrect after running multiple operations, refresh the demo mashup and retry. For the underlying service contracts, see the user manual and `PTCSC.WindchillBlock.Management_TS` in Composer.
 
 <!-- VELOTIC-LEGAL-START (INTERIM) -->
 ### Disclaimer
 This sample code is not a Velotic product, is not supported by Velotic, and has not been reviewed for security. Velotic will not accept support cases for it and has no obligation to maintain, update or fix it. It was written for specific product versions at a specific point in time and may not work with other versions. You assume all risk of using it, including security risk.
 
 ### License
-Licensed under the MIT License (see LICENSE). Copyright © 2026 InnovatePro Management USA LLC d/b/a Velotic.
+Distributed under the [MIT License](LICENSE).
 <!-- VELOTIC-LEGAL-END -->
